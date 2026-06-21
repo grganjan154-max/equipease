@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EquipEase — Campus Equipment Borrowing System</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --info: #0891b2;
+      --border: #e5e7eb;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 22px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: #dbeafe;
+      font-size: 14px;
+    }
+
+    .role-switch {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 12px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .role-switch label {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: white;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .role-switch select {
+      min-width: 180px;
+    }
+
+    main {
+      padding: 28px 6% 45px;
+      max-width: 1500px;
+      margin: auto;
+    }
+
+    .hero {
+      background: var(--card);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: 26px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .current-user {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .current-user strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(229, 231, 235, 0.7);
+    }
+
+    .card h3 {
+      margin: 0 0 16px;
+      font-size: 20px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-title h3 {
+      margin: 0;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: -8px;
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-size: 13px;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-info {
+      background: var(--info);
+      color: white;
+    }
+
+    .btn-small {
+      padding: 7px 9px;
+      font-size: 12px;
+      margin: 2px;
+    }
+
+    .btn-disabled,
+    button:disabled {
+      background: #d1d5db;
+      color: #6b7280;
+      cursor: not-allowed;
+      transform: none;
+      opacity: 1;
+    }
+
+    .message {
+      display: none;
+      margin-bottom: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: bold;
+      border: 1px solid transparent;
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .message.info {
+      background: #e0f2fe;
+      color: #075985;
+      border-color: #bae6fd;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .status-Available,
+    .status-Returned {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-Unavailable,
+    .status-Cancelled {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-Requested {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-Approved {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status-Collected {
+      background: #cffafe;
+      color: #155e75;
+    }
+
+    .status-Rejected {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(120px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .summary-card {
+      background: white;
+      border-radius: 15px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary);
+    }
+
+    .summary-card h4 {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .summary-card p {
+      margin: 0;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1000px) {
+      .hero,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 18px;
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">E</div>
+      <div>
+        <h1>EquipEase</h1>
+        <p>Campus Equipment Borrowing System Prototype</p>
+      </div>
+    </div>
+
+    <div class="role-switch">
+      <label for="roleSelect">Role:</label>
+      <select id="roleSelect" onchange="switchRole()">
+        <option value="student">Student</option>
+        <option value="admin">Admin</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div id="message" class="message"></div>
+
+    <section class="hero">
+      <div>
+        <h2>Borrow campus equipment with a simple request workflow.</h2>
+        <p>
+          Students can view available equipment, request loans and manage their own requests.
+          Admin users can manage categories, equipment and loan status according to the approved lifecycle.
+        </p>
+      </div>
+      <div class="current-user">
+        <strong id="currentRoleLabel">Current Role: Student</strong>
+        <span id="currentUserLabel">Logged in as sample student: Anjan Gurung</span>
+      </div>
+    </section>
+
+    <section class="summary-grid" id="summaryCards"></section>
+
+    <section id="studentView">
+      <div class="grid">
+        <div>
+          <div class="card">
+            <div class="section-title">
+              <h3>Available Equipment</h3>
+            </div>
+            <p class="hint">Students can read equipment and category information.</p>
+            <div id="availableEquipmentTable"></div>
+          </div>
+
+          <div class="card">
+            <h3>My Loans</h3>
+            <p class="hint">
+              Students can view and cancel only their own Requested or Approved loans.
+            </p>
+            <div id="myLoansTable"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Request Equipment Loan</h3>
+            <p class="hint">New loan requests are automatically saved with the status Requested.</p>
+
+            <form id="loanForm" onsubmit="createLoan(event)">
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="loanEquipment">Equipment</label>
+                  <select id="loanEquipment" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="borrowDate">Borrow Date</label>
+                  <input type="date" id="borrowDate" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="returnDueDate">Return Due Date</label>
+                  <input type="date" id="returnDueDate" required />
+                </div>
+
+                <div class="form-group full">
+                  <label for="purpose">Purpose</label>
+                  <textarea id="purpose" placeholder="Example: Assignment, presentation, workshop or group project" required></textarea>
+                </div>
+
+                <div class="form-group full">
+                  <button class="btn-primary" type="submit">Submit Loan Request</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminView" class="hidden">
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h3>Equipment Management</h3>
+            <p class="hint">Admin can create, read, update and delete equipment.</p>
+
+            <form id="equipmentForm" onsubmit="saveEquipment(event)">
+              <input type="hidden" id="equipmentId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="equipmentName">Equipment Name</label>
+                  <input id="equipmentName" required placeholder="Example: Canon DSLR Camera" />
+                </div>
+
+                <div class="form-group">
+                  <label for="equipmentCategory">Category</label>
+                  <select id="equipmentCategory" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="equipmentLocation">Location</label>
+                  <input id="equipmentLocation" required placeholder="Example: Media Lab" />
+                </div>
+
+                <div class="form-group">
+                  <label for="equipmentCondition">Condition</label>
+                  <select id="equipmentCondition" required>
+                    <option>Excellent</option>
+                    <option>Good</option>
+                    <option>Fair</option>
+                    <option>Needs Repair</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="equipmentStatus">Status</label>
+                  <select id="equipmentStatus" required>
+                    <option>Available</option>
+                    <option>Unavailable</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <button class="btn-primary" type="submit">Save Equipment</button>
+                  <button class="btn-secondary" type="button" onclick="resetEquipmentForm()">Clear</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="equipmentManagementTable"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Category Management</h3>
+            <p class="hint">Admin can create, read, update and delete categories.</p>
+
+            <form id="categoryForm" onsubmit="saveCategory(event)">
+              <input type="hidden" id="categoryId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="categoryName">Category Name</label>
+                  <input id="categoryName" required placeholder="Example: Audio Visual" />
+                </div>
+
+                <div class="form-group">
+                  <label for="categoryDescription">Description</label>
+                  <input id="categoryDescription" required placeholder="Short description" />
+                </div>
+
+                <div class="form-group full">
+                  <button class="btn-primary" type="submit">Save Category</button>
+                  <button class="btn-secondary" type="button" onclick="resetCategoryForm()">Clear</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="categoryManagementTable"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>All Loan Requests</h3>
+        <p class="hint">
+          Admin can update loan status only according to the lifecycle:
+          Requested → Approved/Rejected/Cancelled, Approved → Collected/Cancelled,
+          Collected → Returned. Returned, Rejected and Cancelled are final.
+        </p>
+        <div id="allLoansTable"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Prototype only: no real login, no database, no payment, no email notification and no external integrations.
+    </p>
+  </main>
+
+  <script>
+    const students = [
+      {
+        studentId: 1,
+        name: "Anjan Gurung",
+        email: "anjan@student.edu",
+        password: "student123"
+      },
+      {
+        studentId: 2,
+        name: "Maya Sharma",
+        email: "maya@student.edu",
+        password: "student123"
+      }
+    ];
+
+    const admins = [
+      {
+        adminId: 1,
+        name: "Campus Admin",
+        email: "admin@campus.edu",
+        password: "admin123"
+      }
+    ];
+
+    let categories = [
+      {
+        categoryId: 1,
+        categoryName: "Audio Visual",
+        description: "Projectors, microphones and speakers"
+      },
+      {
+        categoryId: 2,
+        categoryName: "Photography",
+        description: "Cameras, tripods and lenses"
+      },
+      {
+        categoryId: 3,
+        categoryName: "Computing",
+        description: "Laptops, tablets and accessories"
+      },
+      {
+        categoryId: 4,
+        categoryName: "Workshop Tools",
+        description: "Tools for practical workshops"
+      }
+    ];
+
+    let equipment = [
+      {
+        equipmentId: 1,
+        categoryId: 1,
+        equipmentName: "Epson Portable Projector",
+        location: "Library Help Desk",
+        condition: "Good",
+        status: "Available"
+      },
+      {
+        equipmentId: 2,
+        categoryId: 2,
+        equipmentName: "Canon DSLR Camera",
+        location: "Media Lab",
+        condition: "Excellent",
+        status: "Available"
+      },
+      {
+        equipmentId: 3,
+        categoryId: 3,
+        equipmentName: "Dell Presentation Laptop",
+        location: "IT Service Desk",
+        condition: "Good",
+        status: "Available"
+      },
+      {
+        equipmentId: 4,
+        categoryId: 1,
+        equipmentName: "Wireless Microphone Kit",
+        location: "Auditorium Store",
+        condition: "Fair",
+        status: "Unavailable"
+      },
+      {
+        equipmentId: 5,
+        categoryId: 4,
+        equipmentName: "Arduino Workshop Kit",
+        location: "Engineering Lab",
+        condition: "Good",
+        status: "Available"
+      }
+    ];
+
+    let loans = [
+      {
+        loanId: 1,
+        studentId: 1,
+        equipmentId: 2,
+        requestDate: "2026-06-18",
+        borrowDate: "2026-06-22",
+        returnDueDate: "2026-06-25",
+        purpose: "Video assignment",
+        status: "Requested"
+      },
+      {
+        loanId: 2,
+        studentId: 1,
+        equipmentId: 1,
+        requestDate: "2026-06-15",
+        borrowDate: "2026-06-19",
+        returnDueDate: "2026-06-20",
+        purpose: "Class presentation",
+        status: "Approved"
+      },
+      {
+        loanId: 3,
+        studentId: 2,
+        equipmentId: 3,
+        requestDate: "2026-06-12",
+        borrowDate: "2026-06-16",
+        returnDueDate: "2026-06-18",
+        purpose: "Group project",
+        status: "Returned"
+      }
+    ];
+
+    const currentStudentId = 1;
+    let currentRole = "student";
+
+    function getCategoryName(categoryId) {
+      const category = categories.find(c => c.categoryId === Number(categoryId));
+      return category ? category.categoryName : "Unknown";
+    }
+
+    function getEquipmentName(equipmentId) {
+      const item = equipment.find(e => e.equipmentId === Number(equipmentId));
+      return item ? item.equipmentName : "Unknown";
+    }
+
+    function getStudentName(studentId) {
+      const student = students.find(s => s.studentId === Number(studentId));
+      return student ? student.name : "Unknown";
+    }
+
+    function getNextId(items, idField) {
+      if (items.length === 0) return 1;
+      return Math.max(...items.map(item => Number(item[idField]))) + 1;
+    }
+
+    function showMessage(text, type = "info") {
+      const message = document.getElementById("message");
+      message.textContent = text;
+      message.className = `message show ${type}`;
+
+      setTimeout(() => {
+        message.className = "message";
+      }, 3500);
+    }
+
+    function statusBadge(status) {
+      return `<span class="status status-${status}">${status}</span>`;
+    }
+
+    function switchRole() {
+      currentRole = document.getElementById("roleSelect").value;
+
+      document.getElementById("studentView").classList.toggle("hidden", currentRole !== "student");
+      document.getElementById("adminView").classList.toggle("hidden", currentRole !== "admin");
+
+      document.getElementById("currentRoleLabel").textContent =
+        currentRole === "student" ? "Current Role: Student" : "Current Role: Admin";
+
+      document.getElementById("currentUserLabel").textContent =
+        currentRole === "student"
+          ? "Logged in as sample student: Anjan Gurung"
+          : "Logged in as sample admin: Campus Admin";
+
+      renderAll();
+    }
+
+    function renderSummaryCards() {
+      const statuses = ["Requested", "Approved", "Collected", "Returned", "Cancelled", "Rejected"];
+      const html = statuses.map(status => {
+        const count = loans.filter(loan => loan.status === status).length;
+        return `
+          <div class="summary-card">
+            <h4>${status}</h4>
+            <p>${count}</p>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("summaryCards").innerHTML = html;
+    }
+
+    function renderAvailableEquipment() {
+      const availableItems = equipment.filter(item => item.status === "Available");
+
+      const rows = availableItems.map(item => `
+        <tr>
+          <td>${item.equipmentName}</td>
+          <td>${getCategoryName(item.categoryId)}</td>
+          <td>${item.location}</td>
+          <td>${item.condition}</td>
+          <td>${statusBadge(item.status)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("availableEquipmentTable").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Equipment</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Condition</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || `<tr><td colspan="5">No equipment is currently available.</td></tr>`}
+          </tbody>
+        </table>
+      `;
+
+      const select = document.getElementById("loanEquipment");
+      select.innerHTML = availableItems.map(item =>
+        `<option value="${item.equipmentId}">${item.equipmentName} — ${getCategoryName(item.categoryId)}</option>`
+      ).join("");
+
+      if (availableItems.length === 0) {
+        select.innerHTML = `<option value="">No equipment available</option>`;
+      }
+    }
+
+    function renderMyLoans() {
+      const myLoans = loans.filter(loan => loan.studentId === currentStudentId);
+
+      const rows = myLoans.map(loan => {
+        const canCancel = loan.status === "Requested" || loan.status === "Approved";
+
+        return `
+          <tr>
+            <td>${loan.loanId}</td>
+            <td>${getEquipmentName(loan.equipmentId)}</td>
+            <td>${loan.requestDate}</td>
+            <td>${loan.borrowDate}</td>
+            <td>${loan.returnDueDate}</td>
+            <td>${loan.purpose}</td>
+            <td>${statusBadge(loan.status)}</td>
+            <td>
+              <button
+                class="${canCancel ? "btn-danger" : "btn-disabled"} btn-small"
+                ${canCancel ? "" : "disabled"}
+                onclick="studentCancelLoan(${loan.loanId})"
+              >
+                Cancel
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("myLoansTable").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Equipment</th>
+              <th>Requested</th>
+              <th>Borrow</th>
+              <th>Due</th>
+              <th>Purpose</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || `<tr><td colspan="8">You have no loans yet.</td></tr>`}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function createLoan(event) {
+      event.preventDefault();
+
+      if (currentRole !== "student") {
+        showMessage("Illegal action: only students can create loan requests.", "error");
+        return;
+      }
+
+      const equipmentId = Number(document.getElementById("loanEquipment").value);
+      const borrowDate = document.getElementById("borrowDate").value;
+      const returnDueDate = document.getElementById("returnDueDate").value;
+      const purpose = document.getElementById("purpose").value.trim();
+
+      const item = equipment.find(e => e.equipmentId === equipmentId);
+
+      if (!item || item.status !== "Available") {
+        showMessage("This equipment is not available for loan request.", "error");
+        return;
+      }
+
+      if (returnDueDate < borrowDate) {
+        showMessage("Return due date cannot be earlier than borrow date.", "error");
+        return;
+      }
+
+      if (!purpose) {
+        showMessage("Please enter a purpose for this loan.", "error");
+        return;
+      }
+
+      loans.push({
+        loanId: getNextId(loans, "loanId"),
+        studentId: currentStudentId,
+        equipmentId,
+        requestDate: new Date().toISOString().slice(0, 10),
+        borrowDate,
+        returnDueDate,
+        purpose,
+        status: "Requested"
+      });
+
+      document.getElementById("loanForm").reset();
+      showMessage("Loan request submitted successfully with status Requested.", "success");
+      renderAll();
+    }
+
+    function studentCancelLoan(loanId) {
+      const loan = loans.find(l => l.loanId === Number(loanId));
+
+      if (!loan) {
+        showMessage("Loan not found.", "error");
+        return;
+      }
+
+      if (loan.studentId !== currentStudentId) {
+        showMessage("Illegal action: students cannot view or cancel another student's loan.", "error");
+        return;
+      }
+
+      if (loan.status !== "Requested" && loan.status !== "Approved") {
+        showMessage("Illegal action: students can only cancel Requested or Approved loans.", "error");
+        return;
+      }
+
+      loan.status = "Cancelled";
+      showMessage("Your loan has been cancelled.", "success");
+      renderAll();
+    }
+
+    function renderEquipmentManagement() {
+      const rows = equipment.map(item => `
+        <tr>
+          <td>${item.equipmentId}</td>
+          <td>${item.equipmentName}</td>
+          <td>${getCategoryName(item.categoryId)}</td>
+          <td>${item.location}</td>
+          <td>${item.condition}</td>
+          <td>${statusBadge(item.status)}</td>
+          <td>
+            <button class="btn-info btn-small" onclick="editEquipment(${item.equipmentId})">Edit</button>
+            <button class="btn-danger btn-small" onclick="deleteEquipment(${item.equipmentId})">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+
+      document.getElementById("equipmentManagementTable").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Equipment</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Condition</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || `<tr><td colspan="7">No equipment records found.</td></tr>`}
+          </tbody>
+        </table>
+      `;
+
+      const categoryOptions = categories.map(category =>
+        `<option value="${category.categoryId}">${category.categoryName}</option>`
+      ).join("");
+
+      document.getElementById("equipmentCategory").innerHTML = categoryOptions;
+    }
+
+    function saveEquipment(event) {
+      event.preventDefault();
+
+      if (currentRole !== "admin") {
+        showMessage("Illegal action: only Admin can manage equipment.", "error");
+        return;
+      }
+
+      const id = document.getElementById("equipmentId").value;
+      const equipmentName = document.getElementById("equipmentName").value.trim();
+      const categoryId = Number(document.getElementById("equipmentCategory").value);
+      const location = document.getElementById("equipmentLocation").value.trim();
+      const condition = document.getElementById("equipmentCondition").value;
+      const status = document.getElementById("equipmentStatus").value;
+
+      if (!categories.some(c => c.categoryId === categoryId)) {
+        showMessage("Every equipment item must store a valid categoryId.", "error");
+        return;
+      }
+
+      if (id) {
+        const item = equipment.find(e => e.equipmentId === Number(id));
+        item.equipmentName = equipmentName;
+        item.categoryId = categoryId;
+        item.location = location;
+        item.condition = condition;
+        item.status = status;
+        showMessage("Equipment details updated successfully.", "success");
+      } else {
+        equipment.push({
+          equipmentId: getNextId(equipment, "equipmentId"),
+          categoryId,
+          equipmentName,
+          location,
+          condition,
+          status
+        });
+        showMessage("Equipment added successfully.", "success");
+      }
+
+      resetEquipmentForm();
+      renderAll();
+    }
+
+    function editEquipment(equipmentId) {
+      const item = equipment.find(e => e.equipmentId === Number(equipmentId));
+      if (!item) return;
+
+      document.getElementById("equipmentId").value = item.equipmentId;
+      document.getElementById("equipmentName").value = item.equipmentName;
+      document.getElementById("equipmentCategory").value = item.categoryId;
+      document.getElementById("equipmentLocation").value = item.location;
+      document.getElementById("equipmentCondition").value = item.condition;
+      document.getElementById("equipmentStatus").value = item.status;
+
+      showMessage("Equipment loaded into the form for editing.", "info");
+    }
+
+    function deleteEquipment(equipmentId) {
+      if (loans.some(loan => loan.equipmentId === Number(equipmentId))) {
+        showMessage("Cannot delete equipment that is already linked to a loan record.", "error");
+        return;
+      }
+
+      equipment = equipment.filter(item => item.equipmentId !== Number(equipmentId));
+      showMessage("Equipment deleted successfully.", "success");
+      renderAll();
+    }
+
+    function resetEquipmentForm() {
+      document.getElementById("equipmentForm").reset();
+      document.getElementById("equipmentId").value = "";
+    }
+
+    function renderCategoryManagement() {
+      const rows = categories.map(category => {
+        const equipmentCount = equipment.filter(item => item.categoryId === category.categoryId).length;
+
+        return `
+          <tr>
+            <td>${category.categoryId}</td>
+            <td>${category.categoryName}</td>
+            <td>${category.description}</td>
+            <td>${equipmentCount}</td>
+            <td>
+              <button class="btn-info btn-small" onclick="editCategory(${category.categoryId})">Edit</button>
+              <button class="btn-danger btn-small" onclick="deleteCategory(${category.categoryId})">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("categoryManagementTable").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Equipment Items</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || `<tr><td colspan="5">No categories found.</td></tr>`}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function saveCategory(event) {
+      event.preventDefault();
+
+      if (currentRole !== "admin") {
+        showMessage("Illegal action: only Admin can manage categories.", "error");
+        return;
+      }
+
+      const id = document.getElementById("categoryId").value;
+      const categoryName = document.getElementById("categoryName").value.trim();
+      const description = document.getElementById("categoryDescription").value.trim();
+
+      if (id) {
+        const category = categories.find(c => c.categoryId === Number(id));
+        category.categoryName = categoryName;
+        category.description = description;
+        showMessage("Category updated successfully.", "success");
+      } else {
+        categories.push({
+          categoryId: getNextId(categories, "categoryId"),
+          categoryName,
+          description
+        });
+        showMessage("Category added successfully.", "success");
+      }
+
+      resetCategoryForm();
+      renderAll();
+    }
+
+    function editCategory(categoryId) {
+      const category = categories.find(c => c.categoryId === Number(categoryId));
+      if (!category) return;
+
+      document.getElementById("categoryId").value = category.categoryId;
+      document.getElementById("categoryName").value = category.categoryName;
+      document.getElementById("categoryDescription").value = category.description;
+
+      showMessage("Category loaded into the form for editing.", "info");
+    }
+
+    function deleteCategory(categoryId) {
+      if (equipment.some(item => item.categoryId === Number(categoryId))) {
+        showMessage("Cannot delete a category that has equipment linked to it.", "error");
+        return;
+      }
+
+      categories = categories.filter(category => category.categoryId !== Number(categoryId));
+      showMessage("Category deleted successfully.", "success");
+      renderAll();
+    }
+
+    function resetCategoryForm() {
+      document.getElementById("categoryForm").reset();
+      document.getElementById("categoryId").value = "";
+    }
+
+    function renderAllLoans() {
+      const rows = loans.map(loan => `
+        <tr>
+          <td>${loan.loanId}</td>
+          <td>${getStudentName(loan.studentId)}</td>
+          <td>${getEquipmentName(loan.equipmentId)}</td>
+          <td>${loan.requestDate}</td>
+          <td>${loan.borrowDate}</td>
+          <td>${loan.returnDueDate}</td>
+          <td>${loan.purpose}</td>
+          <td>${statusBadge(loan.status)}</td>
+          <td>${renderAdminLoanActions(loan)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("allLoansTable").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student</th>
+              <th>Equipment</th>
+              <th>Requested</th>
+              <th>Borrow</th>
+              <th>Due</th>
+              <th>Purpose</th>
+              <th>Status</th>
+              <th>Lifecycle Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || `<tr><td colspan="9">No loan requests found.</td></tr>`}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderAdminLoanActions(loan) {
+      if (["Returned", "Rejected", "Cancelled"].includes(loan.status)) {
+        return `<span class="status status-${loan.status}">Final State</span>`;
+      }
+
+      if (loan.status === "Requested") {
+        return `
+          <div class="actions">
+            <button class="btn-success btn-small" onclick="adminChangeLoanStatus(${loan.loanId}, 'Approved')">Approve</button>
+            <button class="btn-danger btn-small" onclick="adminChangeLoanStatus(${loan.loanId}, 'Rejected')">Reject</button>
+            <button class="btn-warning btn-small" onclick="adminChangeLoanStatus(${loan.loanId}, 'Cancelled')">Cancel</button>
+            <button class="btn-disabled btn-small" disabled title="Requested cannot go directly to Returned">Return</button>
+          </div>
+        `;
+      }
+
+      if (loan.status === "Approved") {
+        return `
+          <div class="actions">
+            <button class="btn-info btn-small" onclick="adminChangeLoanStatus(${loan.loanId}, 'Collected')">Mark Collected</button>
+            <button class="btn-warning btn-small" onclick="adminChangeLoanStatus(${loan.loanId}, 'Cancelled')">Cancel</button>
+          </div>
+        `;
+      }
+
+      if (loan.status === "Collected") {
+        return `
+          <div class="actions">
+            <button class="btn-success btn-small" onclick="adminChangeLoanStatus(${loan.loanId}, 'Returned')">Mark Returned</button>
+          </div>
+        `;
+      }
+
+      return `<span class="status">No Action</span>`;
+    }
+
+    function adminChangeLoanStatus(loanId, newStatus) {
+      const loan = loans.find(l => l.loanId === Number(loanId));
+
+      if (!loan) {
+        showMessage("Loan not found.", "error");
+        return;
+      }
+
+      if (currentRole !== "admin") {
+        showMessage("Illegal action: only Admin can update loan statuses.", "error");
+        return;
+      }
+
+      const validTransitions = {
+        Requested: ["Approved", "Rejected", "Cancelled"],
+        Approved: ["Collected", "Cancelled"],
+        Collected: ["Returned"],
+        Returned: [],
+        Rejected: [],
+        Cancelled: []
+      };
+
+      if (!validTransitions[loan.status].includes(newStatus)) {
+        showMessage(`Illegal action: ${loan.status} cannot become ${newStatus}.`, "error");
+        return;
+      }
+
+      loan.status = newStatus;
+      showMessage(`Loan #${loanId} updated to ${newStatus}.`, "success");
+      renderAll();
+    }
+
+    function renderAll() {
+      renderSummaryCards();
+      renderAvailableEquipment();
+      renderMyLoans();
+      renderEquipmentManagement();
+      renderCategoryManagement();
+      renderAllLoans();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("borrowDate").min = today;
+      document.getElementById("returnDueDate").min = today;
+
+      document.getElementById("borrowDate").addEventListener("change", event => {
+        document.getElementById("returnDueDate").min = event.target.value;
+      });
+
+      switchRole();
+    });
+  </script>
+</body>
+</html>
